@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Login from './pages/Login';
+import AdminDashboard from './pages/AdminDashboard';
 
 function PanelTemporal({ titulo, colorBg }) {
   const { user, logout } = useAuth();
@@ -18,7 +19,7 @@ function PanelTemporal({ titulo, colorBg }) {
       </header>
       <main className="p-6 max-w-6xl mx-auto">
         <div className="bg-white p-6 rounded-lg shadow border">
-          <p className="text-slate-700">Sesión iniciada correctamente con contraseña verificada por hash.</p>
+          <p className="text-slate-700">Vista en construcción para el siguiente issue.</p>
         </div>
       </main>
     </div>
@@ -35,7 +36,7 @@ export default function App() {
             path="/admin/*"
             element={
               <ProtectedRoute allowedRoles={['ADMIN']}>
-                <PanelTemporal titulo="Panel de Administración" colorBg="bg-slate-900" />
+                <AdminDashboard />
               </ProtectedRoute>
             }
           />
