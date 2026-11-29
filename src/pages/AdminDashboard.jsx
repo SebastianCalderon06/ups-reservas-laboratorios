@@ -1,3 +1,4 @@
+import GestionReservas from '../components/GestionReservas';
 import CalendarioSemanal from '../components/CalendarioSemanal';
 
 import { useState, useEffect } from 'react';
@@ -308,6 +309,18 @@ export default function AdminDashboard() {
           >
             <Clock size={16} />
             Calendario
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setTab('reservas')}
+            className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 transition ${
+              tab === 'reservas'
+                ? 'border-amber-400 text-amber-400'
+                : 'border-transparent text-slate-400 hover:text-white'
+            }`}
+          >
+            Reservas
           </button>
 
 </nav>
@@ -1028,6 +1041,11 @@ export default function AdminDashboard() {
               {/* PESTAÑA 5: CALENDARIO SEMANAL */}
         {tab === 'calendario' && (
           <CalendarioSemanal />
+        )}
+
+        {/* PESTAÑA 6: GESTIÓN DE RESERVAS */}
+        {tab === 'reservas' && (
+          <GestionReservas />
         )}
 
 </main>
