@@ -15,7 +15,12 @@ import AdminDashboard from './pages/AdminDashboard';
 import DocenteDashboard from './pages/DocenteDashboard';
 import EstudianteDashboard from './pages/EstudianteDashboard';
 
+import useEstadosReservas from './hooks/useEstadosReservas';
+
 export default function App() {
+
+  // Actualizar automáticamente los estados
+  useEstadosReservas();
 
   return (
 

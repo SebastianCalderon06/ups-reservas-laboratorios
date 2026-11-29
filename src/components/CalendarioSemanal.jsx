@@ -1,3 +1,4 @@
+import { liveQuery } from 'dexie';
 import { useState, useEffect } from 'react';
 import {
   CalendarDays,
@@ -164,45 +165,36 @@ export default function CalendarioSemanal() {
 
   }, []);
 
-  // Cargar disponibilidad de la semana seleccionada
+    // Cargar disponibilidad de forma reactiva
   useEffect(() => {
 
     if (!laboratorioId) return;
 
-    let activo = true;
+    const consulta = liveQuery(() =>
+      calendarioRepository.getDisponibilidad(
+        laboratorioId,
+        fechaInicio,
+        fechaFin
+      )
+    );
 
-    async function cargarDisponibilidad() {
+    const suscripcion = consulta.subscribe({
 
-      try {
+      next: resultado => {
+        setDatos(resultado);
+        setError('');
+        setCargando(false);
+      },
 
-        const resultado =
-          await calendarioRepository.getDisponibilidad(
-            laboratorioId,
-            fechaInicio,
-            fechaFin
-          );
-
-        if (activo) {
-          setDatos(resultado);
-          setError('');
-          setCargando(false);
-        }
-
-      } catch (err) {
-
-        if (activo) {
-          setError(err.message);
-          setCargando(false);
-        }
-
+      error: err => {
+        setError(err.message);
+        setCargando(false);
       }
 
-    }
-
-    cargarDisponibilidad();
+    });
 
     return () => {
-      activo = false;
+      suscripcion.unsubscribe();
     };
 
   }, [laboratorioId, fechaInicio, fechaFin]);

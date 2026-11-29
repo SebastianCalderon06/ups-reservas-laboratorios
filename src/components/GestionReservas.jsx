@@ -1,3 +1,4 @@
+import useReservas from '../hooks/useReservas';
 
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
@@ -34,6 +35,9 @@ export default function GestionReservas() {
 
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState('');
+
+  useReservas(null, setReservas, setError);
+
   const [mensaje, setMensaje] = useState('');
 
   // Cargar reservas al abrir el componente

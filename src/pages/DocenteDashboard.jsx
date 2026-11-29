@@ -1,3 +1,4 @@
+import useReservas from '../hooks/useReservas';
 
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
@@ -50,6 +51,9 @@ export default function DocenteDashboard() {
   const [form, setForm] = useState(formularioInicial);
 
   const [error, setError] = useState('');
+
+  useReservas(user?.id, setReservas, setError);
+
   const [mensaje, setMensaje] = useState('');
   const [guardando, setGuardando] = useState(false);
   const [filtro, setFiltro] = useState('TODAS');
