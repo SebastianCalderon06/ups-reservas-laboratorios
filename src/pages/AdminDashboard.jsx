@@ -1,3 +1,4 @@
+import CalendarioSemanal from '../components/CalendarioSemanal';
 
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
@@ -296,7 +297,20 @@ export default function AdminDashboard() {
             Horarios
           </button>
 
-        </nav>
+                  <button
+            type="button"
+            onClick={() => setTab('calendario')}
+            className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 transition ${
+              tab === 'calendario'
+                ? 'border-amber-400 text-amber-400'
+                : 'border-transparent text-slate-400 hover:text-white'
+            }`}
+          >
+            <Clock size={16} />
+            Calendario
+          </button>
+
+</nav>
 
       </header>
 
@@ -1011,7 +1025,12 @@ export default function AdminDashboard() {
 
         )}
 
-      </main>
+              {/* PESTAÑA 5: CALENDARIO SEMANAL */}
+        {tab === 'calendario' && (
+          <CalendarioSemanal />
+        )}
+
+</main>
 
     </div>
   );
