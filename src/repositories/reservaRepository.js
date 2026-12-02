@@ -1,3 +1,4 @@
+import { notificacionRepository } from './notificacionRepository';
 
 import { db } from '../db/db';
 
@@ -351,7 +352,7 @@ export const reservaRepository = {
         db.usuarios,
         db.laboratorios,
         db.equipos,
-        db.horarios_bloqueos
+        db.horarios_bloqueos, db.notificaciones
       ],
       async () => {
 
@@ -433,7 +434,32 @@ export const reservaRepository = {
 
         await validarReserva(reserva);
 
-        return await db.reservas.add(reserva);
+        const idReserva = await db.reservas.add(reserva);
+
+        const laboratorio = await db.laboratorios.get(
+          reserva.laboratorio_id
+        );
+
+        const detalle = `${laboratorio.nombre}, ${reserva.fecha}, de ${reserva.hora_inicio} a ${reserva.hora_fin}.`;
+
+        if (esDocente) {
+
+          await notificacionRepository.notificarAdministradores(
+            'Nueva solicitud de reserva',
+            `${usuario.nombre} ha solicitado el laboratorio ${detalle}`
+          );
+
+        } else {
+
+          await notificacionRepository.crearNotificacion(
+            usuario.id,
+            'Reserva confirmada',
+            `Tu reserva fue aprobada automaticamente: ${detalle}`
+          );
+
+        }
+
+        return idReserva;
 
       }
     );
@@ -450,7 +476,7 @@ export const reservaRepository = {
         db.usuarios,
         db.laboratorios,
         db.equipos,
-        db.horarios_bloqueos
+        db.horarios_bloqueos, db.notificaciones
       ],
       async () => {
 
@@ -509,6 +535,21 @@ export const reservaRepository = {
           estado,
           mensaje_admin: respuesta
         });
+
+        const laboratorio = await db.laboratorios.get(
+          reserva.laboratorio_id
+        );
+
+        const titulo = estado === 'APROBADA'
+          ? 'Reserva aprobada'
+          : 'Reserva rechazada';
+
+        await notificacionRepository.crearNotificacion(
+          reserva.usuario_id,
+          titulo,
+          `Tu solicitud para ${laboratorio?.nombre || 'el laboratorio'} del ${reserva.fecha} fue ${estado.toLowerCase()}. Mensaje: ${respuesta}`
+        );
+
 
       }
     );

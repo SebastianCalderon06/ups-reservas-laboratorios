@@ -1,3 +1,9 @@
+import ReportesAdmin from '../components/ReportesAdmin';
+import { BarChart3 as IconoReportes } from 'lucide-react';
+
+import Notificaciones from '../components/Notificaciones';
+import CampanaNotificaciones from '../components/CampanaNotificaciones';
+
 import GestionIncidencias from '../components/GestionIncidencias';
 import { Wrench } from 'lucide-react';
 
@@ -337,6 +343,34 @@ export default function AdminDashboard() {
           >
             <Wrench size={16} />
             Incidencias
+          </button>
+
+
+          <button
+            type="button"
+            onClick={() => setTab('notificaciones')}
+            className={`flex items-center gap-3 px-4 py-3 text-sm font-medium border-b-2 whitespace-nowrap ${
+              tab === 'notificaciones'
+                ? 'border-amber-400 text-amber-400'
+                : 'border-transparent text-slate-400 hover:text-white'
+            }`}
+          >
+            <CampanaNotificaciones />
+            Notificaciones
+          </button>
+
+
+          <button
+            type="button"
+            onClick={() => setTab('reportes')}
+            className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 whitespace-nowrap ${
+              tab === 'reportes'
+                ? 'border-amber-400 text-amber-400'
+                : 'border-transparent text-slate-400 hover:text-white'
+            }`}
+          >
+            <IconoReportes size={16} />
+            Reportes
           </button>
 
 </nav>
@@ -1069,6 +1103,20 @@ export default function AdminDashboard() {
 
         {tab === 'incidencias' && (
           <GestionIncidencias />
+        )}
+
+
+        {/* NOTIFICACIONES */}
+
+        {tab === 'notificaciones' && (
+          <Notificaciones />
+        )}
+
+
+        {/* REPORTES ADMINISTRATIVOS */}
+
+        {tab === 'reportes' && (
+          <ReportesAdmin />
         )}
 
 </main>

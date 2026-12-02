@@ -1,3 +1,4 @@
+import { notificacionRepository } from './notificacionRepository';
 
 import { db } from '../db/db';
 
@@ -105,7 +106,7 @@ export const incidenciaRepository = {
       [
         db.incidencias,
         db.equipos,
-        db.usuarios
+        db.usuarios, db.notificaciones
       ],
       async () => {
 
@@ -191,7 +192,14 @@ export const incidenciaRepository = {
 
         }
 
+        
+        await notificacionRepository.notificarAdministradores(
+          'Nueva incidencia',
+          `${usuario.nombre} reportó un problema en el equipo ${equipo.codigo}. Prioridad: ${formulario.prioridad}.`
+        );
+
         return id;
+
 
       }
     );
@@ -211,7 +219,7 @@ export const incidenciaRepository = {
       [
         db.incidencias,
         db.equipos,
-        db.usuarios
+        db.usuarios, db.notificaciones
       ],
       async () => {
 
@@ -310,6 +318,21 @@ export const incidenciaRepository = {
           estado: estadoEquipo
 
         });
+
+        if (
+          incidencia.estado !== estado ||
+          (incidencia.observacion_admin || '') !==
+            (observacion || '').trim()
+        ) {
+
+          await notificacionRepository.crearNotificacion(
+            incidencia.reportado_por_id,
+            'Incidencia actualizada',
+            `Tu incidencia del equipo ${equipo.codigo} ahora está ${estado}. Observación: ${observacion || 'Sin observaciones'}.`
+          );
+
+        }
+
 
       }
     );

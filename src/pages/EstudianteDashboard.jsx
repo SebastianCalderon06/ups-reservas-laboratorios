@@ -1,3 +1,6 @@
+import Notificaciones from '../components/Notificaciones';
+import CampanaNotificaciones from '../components/CampanaNotificaciones';
+
 import ReportarIncidencias from '../components/ReportarIncidencias';
 import { Wrench } from 'lucide-react';
 
@@ -430,6 +433,20 @@ export default function EstudianteDashboard() {
           >
             <Wrench size={16} />
             Incidencias
+          </button>
+
+
+          <button
+            type="button"
+            onClick={() => cambiarTab('notificaciones')}
+            className={`flex items-center gap-3 px-4 py-3 text-sm font-medium border-b-2 whitespace-nowrap ${
+              tab === 'notificaciones'
+                ? 'border-indigo-300 text-indigo-300'
+                : 'border-transparent text-indigo-100 hover:text-white'
+            }`}
+          >
+            <CampanaNotificaciones />
+            Notificaciones
           </button>
 
 </nav>
@@ -1088,6 +1105,13 @@ export default function EstudianteDashboard() {
 
         {tab === 'incidencias' && (
           <ReportarIncidencias />
+        )}
+
+
+        {/* NOTIFICACIONES */}
+
+        {tab === 'notificaciones' && (
+          <Notificaciones />
         )}
 
 </main>
