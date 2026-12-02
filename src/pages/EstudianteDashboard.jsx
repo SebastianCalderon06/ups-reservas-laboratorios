@@ -1,3 +1,6 @@
+import ReportarIncidencias from '../components/ReportarIncidencias';
+import { Wrench } from 'lucide-react';
+
 import useReservas from '../hooks/useReservas';
 
 import { useState, useEffect } from 'react';
@@ -416,7 +419,20 @@ export default function EstudianteDashboard() {
             Calendario
           </button>
 
-        </nav>
+                  <button
+            type="button"
+            onClick={() => cambiarTab('incidencias')}
+            className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 whitespace-nowrap ${
+              tab === 'incidencias'
+                ? 'border-indigo-300 text-indigo-300'
+                : 'border-transparent text-indigo-100 hover:text-white'
+            }`}
+          >
+            <Wrench size={16} />
+            Incidencias
+          </button>
+
+</nav>
 
       </header>
 
@@ -1067,7 +1083,14 @@ export default function EstudianteDashboard() {
 
         )}
 
-      </main>
+      
+        {/* PESTAÑA 4: INCIDENCIAS */}
+
+        {tab === 'incidencias' && (
+          <ReportarIncidencias />
+        )}
+
+</main>
 
     </div>
 

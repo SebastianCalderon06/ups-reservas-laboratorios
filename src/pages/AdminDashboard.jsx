@@ -1,3 +1,6 @@
+import GestionIncidencias from '../components/GestionIncidencias';
+import { Wrench } from 'lucide-react';
+
 import GestionReservas from '../components/GestionReservas';
 import CalendarioSemanal from '../components/CalendarioSemanal';
 
@@ -321,6 +324,19 @@ export default function AdminDashboard() {
             }`}
           >
             Reservas
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setTab('incidencias')}
+            className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 whitespace-nowrap ${
+              tab === 'incidencias'
+                ? 'border-amber-400 text-amber-400'
+                : 'border-transparent text-slate-400 hover:text-white'
+            }`}
+          >
+            <Wrench size={16} />
+            Incidencias
           </button>
 
 </nav>
@@ -1046,6 +1062,13 @@ export default function AdminDashboard() {
         {/* PESTAÑA 6: GESTIÓN DE RESERVAS */}
         {tab === 'reservas' && (
           <GestionReservas />
+        )}
+
+
+        {/* PESTAÑA 7: INCIDENCIAS */}
+
+        {tab === 'incidencias' && (
+          <GestionIncidencias />
         )}
 
 </main>
